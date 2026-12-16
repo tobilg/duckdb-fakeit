@@ -253,7 +253,7 @@ Generate date and time data.
 | `fakeit_datetime_timezone_full()` | VARCHAR | Full timezone name |
 | `fakeit_datetime_timezone_abv()` | VARCHAR | Timezone abbreviation |
 | `fakeit_datetime_timezone_offset()` | VARCHAR | Timezone offset |
-| `fakeit_datetime_date()` | VARCHAR | Generated date text with secs and nsecs fields |
+| `fakeit_datetime_date()` | VARCHAR | Random date and time as an ISO-8601 UTC timestamp, e.g. `1993-11-08T03:44:23Z` |
 
 ### File Functions
 
