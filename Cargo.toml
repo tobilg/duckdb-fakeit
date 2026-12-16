@@ -23,6 +23,7 @@ crate-type = ["staticlib"]
 duckdb-neo = { version = "0.20000.0", default-features = false, features = ["build-extension"] }
 duckdb-loadable-macros = { version = "1.20000.0", features = ["neo"] }
 fakeit = "1.4.1"
+rand = "0.9"
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.149"
 

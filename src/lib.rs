@@ -393,7 +393,9 @@ varchar_scalar!(GeneratorGenerate, || fakeit::generator::generate(
 ));
 
 // Boolean function
-primitive_scalar!(BoolRand, bool, fakeit::bool_rand::bool);
+// fakeit::bool_rand::bool() always returns false: it calls random(0, 1), whose
+// upper bound is exclusive, so it can never produce 1.
+primitive_scalar!(BoolRand, bool, rand::random::<bool>);
 
 // Numeric functions
 primitive_scalar!(AddressLatitude, f64, || fakeit::address::latitude() as f64);

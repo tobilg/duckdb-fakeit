@@ -110,6 +110,7 @@ dependencies = [
  "duckdb-loadable-macros",
  "duckdb-neo",
  "fakeit 1.4.1",
+ "rand",
  "serde",
  "serde_json",
  "uuid",
