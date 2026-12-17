@@ -503,13 +503,13 @@ make test_release
 
 ### Version Switching
 
-The extension uses DuckDB's V2 C API through `duckdb-neo` `0.20000.0`, with `libduckdb-sys` and extension macros `1.20000.0`. The extension metadata, local tests, and CI target DuckDB `v2.0.0`. The V2 Rust API is experimental, and the compiled extension is tied to this DuckDB runtime version.
+The extension uses DuckDB's V2 C API through `duckdb-neo` `0.20001.0`, with `libduckdb-sys` and extension macros `1.20001.0`. The extension metadata, local tests, and CI target DuckDB `v2.0.1`. The V2 Rust API is in beta, and the compiled extension is tied to this DuckDB runtime version.
 
 Recreate the test environment when switching DuckDB versions:
 
 ```shell
 make clean_all
-DUCKDB_TEST_VERSION=2.0.0 make configure
+DUCKDB_TEST_VERSION=2.0.1 make configure
 make debug
 make test_debug
 ```

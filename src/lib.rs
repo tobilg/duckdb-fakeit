@@ -34,9 +34,9 @@ macro_rules! varchar_scalar {
 
             fn exec(
                 &self,
+                _context: &Context,
                 _bind_data: Option<&Self::BindData>,
                 _init_data: Option<&mut Self::InitData>,
-                _context: &Context,
                 input: &mut VectorCollection,
                 output: Vector<'_, Unknown>,
             ) -> Result<()> {
@@ -47,7 +47,7 @@ macro_rules! varchar_scalar {
 
                 for i in 0..len {
                     let result: String = $func();
-                    writer.set(i, Some(result.as_str()))?;
+                    writer.set(i, result.as_str())?;
                 }
                 Ok(())
             }
@@ -87,9 +87,9 @@ macro_rules! primitive_scalar {
 
             fn exec(
                 &self,
+                _context: &Context,
                 _bind_data: Option<&Self::BindData>,
                 _init_data: Option<&mut Self::InitData>,
-                _context: &Context,
                 input: &mut VectorCollection,
                 output: Vector<'_, Unknown>,
             ) -> Result<()> {
@@ -99,7 +99,7 @@ macro_rules! primitive_scalar {
                 let mut writer = output.writer()?;
 
                 for i in 0..len {
-                    writer.set(i, Some($func()))?;
+                    writer.set(i, &$func())?;
                 }
                 Ok(())
             }
@@ -139,9 +139,9 @@ macro_rules! double_double_scalar {
 
             fn exec(
                 &self,
+                _context: &Context,
                 _bind_data: Option<&Self::BindData>,
                 _init_data: Option<&mut Self::InitData>,
-                _context: &Context,
                 input: &mut VectorCollection,
                 output: Vector<'_, Unknown>,
             ) -> Result<()> {
@@ -157,7 +157,7 @@ macro_rules! double_double_scalar {
                         (Some(min), Some(max)) => Some(($func)(*min, *max)),
                         _ => None,
                     };
-                    writer.set(i, value)?;
+                    writer.set_option(i, value.as_ref())?;
                 }
                 Ok(())
             }
@@ -418,7 +418,7 @@ primitive_scalar!(StatusCodeSimple, i64, || fakeit::status_code::simple()
 primitive_scalar!(StatusCodeGeneral, i64, || fakeit::status_code::general()
     as i64);
 
-#[duckdb_entrypoint_c_api_v2(extension_name = "fakeit", api_version = "v2.0.0")]
+#[duckdb_entrypoint_c_api_v2(extension_name = "fakeit", api_version = "v2.0.1")]
 pub fn extension_entrypoint(extension: &Extension) -> Result<()> {
     // Register all address functions
     AddressStreet::register(

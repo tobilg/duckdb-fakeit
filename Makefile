@@ -9,7 +9,7 @@ USE_UNSTABLE_C_API=1
 CAPI_VERSION=2
 
 # Target DuckDB version for extension metadata and local tests.
-TARGET_DUCKDB_VERSION=v2.0.0
+TARGET_DUCKDB_VERSION=v2.0.1
 DUCKDB_TEST_VERSION?=$(patsubst v%,%,$(TARGET_DUCKDB_VERSION))
 
 all: configure debug
@@ -18,13 +18,10 @@ all: configure debug
 include extension-ci-tools/makefiles/c_api_extensions/base.Makefile
 include extension-ci-tools/makefiles/c_api_extensions/rust.Makefile
 
-# The v2.0-cyanoptera CI makefile still hardcodes the V1 Wasm entrypoint.
+# The CI makefile lists the Wasm link step before the library build, so make the order explicit.
 ifneq ($(DUCKDB_WASM_PLATFORM),)
 link_wasm_debug: build_extension_library_debug
-	emcc $(EXTENSION_BUILD_PATH)/debug/$(EXTENSION_LIB_FILENAME) -o $(EXTENSION_BUILD_PATH)/debug/$(EXTENSION_FILENAME_NO_METADATA) -O3 -g -sSIDE_MODULE=2 -sEXPORTED_FUNCTIONS="_$(EXTENSION_NAME)_init_c_api_v2"
-
 link_wasm_release: build_extension_library_release
-	emcc $(EXTENSION_BUILD_PATH)/release/$(EXTENSION_LIB_FILENAME) -o $(EXTENSION_BUILD_PATH)/release/$(EXTENSION_FILENAME_NO_METADATA) -O3 -sSIDE_MODULE=2 -sEXPORTED_FUNCTIONS="_$(EXTENSION_NAME)_init_c_api_v2"
 endif
 
 configure: venv platform extension_version

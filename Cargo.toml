@@ -1,6 +1,6 @@
 [package]
 name = "fakeit"
-version = "0.4.0"
+version = "0.4.1"
 edition = "2021"
 
 [lib]
@@ -20,8 +20,8 @@ path = "src/wasm_lib.rs"
 crate-type = ["staticlib"]
 
 [dependencies]
-duckdb-neo = { version = "0.20000.0", default-features = false, features = ["build-extension"] }
-duckdb-loadable-macros = { version = "1.20000.0", features = ["neo"] }
+duckdb-neo = { version = "0.20001.0", default-features = false, features = ["build-extension"] }
+duckdb-loadable-macros = { version = "1.20001.0", features = ["neo"] }
 fakeit = "1.4.1"
 rand = "0.9"
 serde = { version = "1.0.228", features = ["derive"] }
