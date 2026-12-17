@@ -708,12 +708,11 @@ SELECT count(DISTINCT fakeit_address_latitude()) >= 5 FROM generate_series(1, 10
 ----
 true
 
-# Test BOOLEAN function with generate_series - verify it runs without error
-# Note: fakeit's bool_rand::bool() may have distribution issues, so we only verify the function executes
+# Test BOOLEAN function with generate_series - both values should appear
 query I
-SELECT count(*) FROM generate_series(1, 10) WHERE fakeit_bool() IS NOT NULL OR fakeit_bool() IS NULL;
+SELECT count(DISTINCT fakeit_bool()) FROM generate_series(1, 1000);
 ----
-10
+2
 
 # Test generating a table of fake users with generate_series
 query I
