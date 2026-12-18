@@ -288,7 +288,35 @@ varchar_scalar!(DateTimeNanosecond, || fakeit::datetime::nanosecond()
 varchar_scalar!(DateTimeTimezoneOffset, || {
     fakeit::datetime::timezone_offset().to_string()
 });
-varchar_scalar!(DateTimeDate, || format!("{:?}", fakeit::datetime::date()));
+varchar_scalar!(DateTimeDate, || format_iso8601_utc(
+    fakeit::datetime::date().secs
+));
+
+// Formats seconds since the Unix epoch as an ISO-8601 UTC timestamp,
+// e.g. 1993-11-08T03:44:23Z. Uses the days-to-civil algorithm from
+// https://howardhinnant.github.io/date_algorithms.html#civil_from_days
+fn format_iso8601_utc(secs: i64) -> String {
+    let days = secs.div_euclid(86_400);
+    let secs_of_day = secs.rem_euclid(86_400);
+    let z = days + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z.rem_euclid(146_097);
+    let yoe = (doe - doe / 1_460 + doe / 36_524 - doe / 146_096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let day = doy - (153 * mp + 2) / 5 + 1;
+    let month = if mp < 10 { mp + 3 } else { mp - 9 };
+    let year = yoe + era * 400 + if month <= 2 { 1 } else { 0 };
+    format!(
+        "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}Z",
+        year,
+        month,
+        day,
+        secs_of_day / 3_600,
+        secs_of_day % 3_600 / 60,
+        secs_of_day % 60
+    )
+}
 
 // File functions
 varchar_scalar!(FileExtension, fakeit::file::extension);
@@ -828,7 +856,7 @@ pub fn extension_entrypoint(extension: &Extension) -> Result<()> {
         extension,
         "fakeit_datetime_date",
         "datetime",
-        "Returns a generated date as text with secs and nsecs fields.",
+        "Generates a random date and time as an ISO-8601 UTC timestamp string, such as 1993-11-08T03:44:23Z.",
     )?;
 
     FileExtension::register(
